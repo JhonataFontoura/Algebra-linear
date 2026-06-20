@@ -1,0 +1,7 @@
+
+const DIGITS = '0123456789ABCDEFGHIJKLMNOPQRSTUV';
+function validateBase(base){ if(base < 2 || base > 32) throw new Error('A base precisa estar entre 2 e 32.'); }
+function baseToDecimal(value, base){ validateBase(base); let text=String(value).trim().toUpperCase(); let sign=text.startsWith('-')?-1:1; if(sign<0) text=text.slice(1); let total=0; for(const char of text){ const digit=DIGITS.indexOf(char); if(digit<0 || digit>=base) throw new Error(`Dígito ${char} inválido para base ${base}.`); total=total*base+digit;} return sign*total; }
+function decimalToBase(number, base){ validateBase(base); number=Number(number); if(number===0) return '0'; const sign=number<0?'-':''; number=Math.abs(Math.trunc(number)); let out=''; while(number>0){ const r=number%base; out=DIGITS[r]+out; number=Math.floor(number/base);} return sign+out; }
+function convertBase(value, origin, target){ return decimalToBase(baseToDecimal(value, origin), target); }
+function convertBaseUI(){ const value=document.getElementById('baseValue').value; const origin=Number(document.getElementById('baseOrigin').value); const target=Number(document.getElementById('baseTarget').value); const out=document.getElementById('baseOutput'); try{ const decimal=baseToDecimal(value, origin); const converted=decimalToBase(decimal, target); out.textContent=`${value}₍${origin}₎ = ${decimal}₍10₎ = ${converted}₍${target}₎`; }catch(error){ out.textContent='Erro: '+error.message; } }

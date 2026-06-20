@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Métodos Numéricos — Versão Limpa</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Métodos Numéricos</h1>
+    <p>Interface leve separada por módulos para estudo e manutenção.</p>
+  </header>
+  <main>
+    <nav class="tabs">
+      <button data-tab="teoria" class="active">Teoria</button>
+      <button data-tab="bases">Conversão de Bases</button>
+      <button data-tab="ponto">Ponto Flutuante</button>
+      <button data-tab="raizes">Raízes</button>
+    </nav>
+
+    <section id="teoria" class="panel active">
+      <h2>Teoria rápida</h2>
+      <div class="cards">
+        <article><h3>Bisseção</h3><p>Exige f(a)·f(b)&lt;0. Usa xm=(a+b)/2.</p></article>
+        <article><h3>Newton</h3><p>xₖ₊₁=xₖ−f(xₖ)/f'(xₖ). Convergência quadrática quando próximo da raiz.</p></article>
+        <article><h3>Secantes</h3><p>Substitui a derivada por diferença dividida. Usa duas aproximações iniciais.</p></article>
+        <article><h3>Newton interpolação</h3><p>Usa diferenças divididas para montar o polinômio progressivamente.</p></article>
+      </div>
+    </section>
+
+    <section id="bases" class="panel">
+      <h2>Conversão de bases 2 até 32</h2>
+      <div class="form-grid">
+        <label>Valor<input id="baseValue" value="255" /></label>
+        <label>Base origem<input id="baseOrigin" type="number" value="10" min="2" max="32" /></label>
+        <label>Base destino<input id="baseTarget" type="number" value="16" min="2" max="32" /></label>
+      </div>
+      <button onclick="convertBaseUI()">Converter</button>
+      <pre id="baseOutput">Aguardando...</pre>
+    </section>
+
+    <section id="ponto" class="panel">
+      <h2>Sistema F(β,t,m,M)</h2>
+      <div class="form-grid">
+        <label>β<input id="fpBase" type="number" value="10" /></label>
+        <label>t<input id="fpDigits" type="number" value="3" /></label>
+        <label>m<input id="fpMin" type="number" value="-2" /></label>
+        <label>M<input id="fpMax" type="number" value="2" /></label>
+        <label>Número<input id="fpNumber" value="23.4" /></label>
+      </div>
+      <button onclick="checkFloatingPointUI()">Verificar</button>
+      <pre id="fpOutput">Aguardando...</pre>
+    </section>
+
+    <section id="raizes" class="panel">
+      <h2>Raízes — modelo didático</h2>
+      <p>Na versão web leve, esta aba fica preparada para conectar os módulos de Bisseção, Newton e Secantes.</p>
+      <p>Use o Python para cálculos completos com iterações.</p>
+    </section>
+  </main>
+  <script src="js/core/tabs.js"></script>
+  <script src="js/modules/baseConversion.js"></script>
+  <script src="js/modules/floatingPoint.js"></script>
+</body>
+</html>
